@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Beer Bomb</title>
-<meta name="description" content="Answer, pass the phone, and don't be holding it when the hidden timer runs out.">
+<meta name="description" content="Beat the challenge, pass the phone, and don't be holding it when the hidden timer runs out.">
 <meta name="theme-color" content="#F6A609">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -70,10 +70,29 @@ legend,.label{font:400 21px/1.2 var(--display);padding:0;margin-bottom:10px}
 .card{background:var(--foam);border-radius:24px;padding:24px 20px;min-height:158px;display:grid;place-items:center;text-align:center;margin-bottom:14px}
 .card{align-content:center;gap:12px}
 .twist{background:var(--boom);color:#fff;border-radius:12px;padding:7px 14px;font-weight:700;line-height:1.25;text-wrap:balance}
-.card .big{font-size:clamp(28px,8.6vw,40px)}
+.card .big{font-size:clamp(24px,7vw,34px)}
 .card.in .big{animation:in .18s ease-out}
 @keyframes in{from{opacity:0;transform:translateX(26px)}}
 #play .primary{min-height:92px;font-size:31px}
+#note{font-weight:650;font-size:16px;text-wrap:balance}
+#game{width:100%}#game:empty{display:none}
+#game button{min-height:56px;border-radius:14px;background:var(--ink);color:var(--foam);font:400 21px/1.1 var(--display);padding:8px;overflow-wrap:anywhere;touch-action:manipulation}
+#game button:active,#game .on{background:var(--boom)}
+#game button:disabled{opacity:.28}
+.duel,.names,.four,.nine,.many,.one,.wires{display:grid;gap:8px}
+.duel,.names,.four{grid-template-columns:1fr 1fr}
+#game.duel button{min-height:76px}#game .alt{background:none;color:var(--ink);border:2.5px solid var(--ink)}#game .alt:active{color:#fff}
+.names{max-height:44vh;overflow-y:auto}
+.nine{grid-template-columns:repeat(3,1fr)}.many{grid-template-columns:repeat(6,1fr);gap:6px}
+#game.many button{min-height:46px;padding:0;font:700 22px/1 var(--body)}
+#game.one button{min-height:150px;font-size:44px;-webkit-touch-callout:none}
+.four .wide{grid-column:1/-1}.ink{grid-column:1/-1;font:400 54px/1.1 var(--display)}
+#game.wires button{min-height:46px;color:var(--ink);border:2.5px solid var(--ink)}
+#game.wires [data-c=Red]{background:#E2301C;color:#fff}#game.wires [data-c=Blue]{background:#1450C8;color:#fff}#game [data-c=White]{background:#fff}#game [data-c=Yellow]{background:#FFD21F}
+.busy .bomb{min-height:56px}.busy .card .big{font-size:26px}
+.twist:not([hidden])~.big{font-size:23px!important}.busy .twist:not([hidden])~.big{font-size:21px!important}
+.bad{animation:bad .25s}@keyframes bad{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#after{font-size:19px;font-weight:650;text-wrap:balance;max-width:340px;margin:0 auto}
 #skip{align-self:center;margin-top:6px}
 
 /* boom */
@@ -87,7 +106,7 @@ body.boomed{background:var(--boom)}
 #score{list-style:none;padding:0;width:100%;max-width:340px;margin:8px auto 0;text-align:left}
 #score li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:2px solid #ffffff55;font-weight:650;overflow-wrap:anywhere}
 #boom .primary{background:var(--foam);color:var(--ink)}
-@media (max-height:620px){.card{min-height:112px;padding:14px}#play .primary{min-height:70px}.bomb{min-height:80px}}
+@media (max-height:620px){.card{min-height:112px;padding:14px}#play .primary{min-height:70px}.bomb{min-height:60px}.busy .bomb{min-height:0;margin:0}#game.one button{min-height:110px}.card .big{font-size:22px}.twist:not([hidden])~.big{font-size:19px!important}.card{gap:8px}#game button{min-height:48px}}
 @media (prefers-reduced-motion:reduce){*,.spark{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -108,7 +127,7 @@ body.boomed{background:var(--boom)}
   </header>
   <svg class="drip" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h400v10c-14 0-14 15-29 15s-15-12-31-12-14 21-31 21-16-20-32-20-15 9-31 9-14-12-30-12-15 17-31 17-16-15-32-15-14 11-30 11-15-13-31-13-15 19-31 19-15-17-31-17S14 21 0 21z"/></svg>
 
-  <p style="margin-bottom:22px">Answer out loud, tap, pass the phone. Nobody can see how long the fuse is. If it blows in your hands, you lose the round.</p>
+  <p style="margin-bottom:22px">Beat the challenge to get rid of the phone. Mistakes burn the fuse, and nobody can see how much is left. If it blows in your hands, you lose.</p>
 
   <form id="addform">
     <label class="label" for="name" style="display:block">Who's playing?</label>
@@ -117,7 +136,7 @@ body.boomed{background:var(--boom)}
     <ul class="players" id="players"></ul>
   </form>
   <div style="height:24px"></div>
-  <fieldset><legend>Questions</legend><div class="opts two" id="packs"></div></fieldset>
+  <fieldset><legend>Challenges</legend><div class="opts two" id="packs"></div></fieldset>
   <fieldset><legend>Fuse</legend><div class="opts two" id="fuses"></div></fieldset>
   <fieldset><legend>Twists</legend><div class="opts" id="twists"></div></fieldset>
   <fieldset><legend>Loser gets</legend><div class="opts" id="stakes"></div></fieldset>
@@ -128,15 +147,16 @@ body.boomed{background:var(--boom)}
 <main id="play" hidden>
   <div class="bar"><span class="turn" id="turn"></span><button class="quiet" id="quit">Stop</button></div>
   <div class="bomb" id="bomb"><svg viewBox="0 0 200 220" role="img" aria-label="Lit bomb"><use href="#b"/><path class="spark" d="M174 14l5 14 14-3-8 12 10 10-14 1-2 15-9-12-13 7 4-14-13-7 14-4z" fill="#E2301C"/></svg></div>
-  <div class="card" id="card"><p class="twist" id="twist" aria-live="polite" hidden></p><p class="big" id="q" aria-live="polite"></p></div>
-  <button class="primary" id="pass">Answered, pass it!</button>
-  <button class="quiet" id="skip">Swap question</button>
+  <div class="card" id="card"><p class="twist" id="twist" aria-live="polite" hidden></p><p class="big" id="q" aria-live="polite"></p><p id="note" hidden></p><div id="game"></div></div>
+  <button class="primary" id="pass">Done, pass it!</button>
+  <button class="quiet" id="skip">Skip (burns 4 seconds)</button>
 </main>
 
 <main id="boom" hidden>
   <div class="mid">
     <h2 id="boomword">Boom!</h2>
     <p class="big" id="verdict"></p>
+    <p id="after"></p>
     <ul id="score"></ul>
   </div>
   <button class="primary" id="again">Next round</button>
@@ -144,40 +164,64 @@ body.boomed{background:var(--boom)}
 </main>
 
 <script>
+const pickQ=["would last the shortest time in prison","would sell the rest of us out for 10,000 euros","is most likely to have a secret second account","would cry first in a horror film","is the most different when their parents are around","gives the best advice and never follows it","would get us all kicked out tonight","is most likely to marry someone after three weeks","would survive a zombie attack by sacrificing a friend","is lying when they say they're five minutes away","would be the worst person to share a flat with","has the most embarrassing camera roll","would accidentally join a cult","would be the best at hiding a crime","is most likely to text their ex tonight","takes the longest to get ready for no visible reason","would win a reality show by being fake","is most likely to become a millionaire and lose it all","starts the drama, then says they hate drama","would be the first to be cancelled"];
 const PACKS={
- bar:["At the bar",["Name a beer brand","Name a cocktail","Name something you'd find behind a bar","Name a type of wine","Name a cocktail with vodka in it","Name a cocktail with rum in it","Name a bar snack","Name a drink you'd never order again","Name something people do when they're drunk","Name an excuse for leaving early","Name a drinking game","Name a drink that's green","Name something you put in a gin and tonic","Name a hangover cure","Name a non-alcoholic drink","Name a country famous for its beer","Name something you'd lose on a night out","Name a type of glass","Name a shot","Name a toast in another language","Name a song that fills the dance floor","Name something the bouncer would say","Name a late-night food","Name something you'd find on a bar floor","Name a mixer","Name a drink with bubbles","Name a bad pick-up line","Name a karaoke classic"]],
- quick:["Quick fire",["Name a country in Africa","Name a capital city in Europe","Name an animal with stripes","Name a pizza topping","Name a car brand","Name a football club","Name something yellow","Name a superhero","Name a fruit with a stone","Name a language","Name a board game","Name an ice cream flavour","Name a dog breed","Name a planet","Name something with wheels","Name a dance style","Name a bone in the body","Name a pasta shape","Name a cheese","Name a musical instrument","Name something in a toolbox","Name an Olympic sport","Name a river","Name an island","Name a fast food chain","Name something that melts","Name a vegetable kids hate","Name a villain from a film","Name a TV series with more than five seasons","Name something you plug in","Name a sea creature","Name a fashion brand","Name a word that rhymes with beer","Name a word that rhymes with bomb","Name an animal that starts with S","Name a city that starts with B","Name a country that starts with M","Name a food that starts with P","Name a job that needs a uniform","Name something in a bathroom"]],
- spicy:["Spill it",["Who here would survive longest on a desert island?","Who here is the worst driver?","Who here would become famous, and for what?","Who here takes longest to reply?","What's your worst habit?","What's the last lie you told?","What's the most money you've wasted?","What's your most used emoji?","What's a song you're ashamed to love?","What's the last thing you searched for?","What's your worst haircut story?","What was your first celebrity crush?","What's the worst gift you've ever had?","What's something you pretend to like?","Who here would you trust with your phone?","What's your biggest ick?","What's the worst date you've heard of?","What's a food opinion you'd defend to the death?","What did you get in trouble for at school?","What's the pettiest thing you've done?","Give the person on your left a compliment","Give the person on your right a new nickname","Who here would be arrested first?","What's your go-to excuse for cancelling?","What's your most embarrassing username?","Who here gives the best advice?","What would your last meal be?","What's one thing on your bucket list?"]],
- hard:["Brain melt",["Say the alphabet backwards from G","Count down from 30 in threes","Spell \"rhythm\" out loud","What's 7 times 8?","What's 17 plus 26?","Say three words that start with Q","Name three countries with no coastline","Name three things that are always cold","Name two films with a number in the title","Name four colours of the rainbow in order","Spell your own name backwards","Say the months backwards from June","Name three animals with no legs","What's 144 divided by 12?","Name three currencies","Say a sentence where every word starts with B","Name three chemical elements","Name five body parts with three letters","What's half of 76?","Name three words that end in \"-tion\"","Say \"red lorry, yellow lorry\" three times fast","Name three countries that start with S","Name two Shakespeare plays","Name three things you'd find in space","Count to ten in another language","Name three dog breeds","What day will it be in 10 days?","Name three inventions from the last 50 years"]]
+ chain:["Chains",[
+  "Countries. Yours must start with the last letter of the one before",
+  "Famous people. Their first name starts with the last letter of the one before",
+  "Brands. Yours must start with the last letter of the one before",
+  "\"I went to the bar and ordered...\" Repeat the whole order, then add one thing",
+  "Name something that would beat the last answer in a fight",
+  "Name something that costs more than the last answer",
+  "Name something smaller than the last answer",
+  "Tell one story together. One sentence each, and every sentence makes it worse",
+  "Build one sentence together. One word each, and whoever finishes it burns",
+  "Count up from 1. Any multiple of 3, or number with a 3 in it, is \"beer\" instead",
+  "Only questions. Answer the last question with another question",
+  "Say a word that rhymes with the last one. Dead end? Start a new rhyme",
+  "Say the first word the last one makes you think of. Hesitate and the table boos",
+  "Excuses for turning up three hours late. Each one worse than the last",
+  "Red flags on a first date. Each one worse than the last",
+  "Things you should never say in a job interview",
+  "Things you should never say in a wedding speech",
+  "Reasons we got banned from this place. Each one more serious",
+  "\"I once...\" Top the last person's claim. Nobody has to believe you",
+  "Insult the bomb. Each insult must be more polite than the last",
+  "Animals in alphabetical order. A, then B, then C",
+  "Sell this phone. One selling point each, no repeats, lies allowed",
+  "Give the villain's side. One reason each why the bad guy was right"
+ ].map(q=>({t:"chain",q}))],
+ expose:["Expose",[...pickQ.map(q=>({t:"pick",q:"On three, everyone points: who "+q+"?"})),
+  ...["Say one thing you'd change about the person on your left. Be nice, or don't","What did you think of the person on your right when you first met?","What's an opinion you have that this table will hate?","Which two people here would make the worst couple, and why?","Tell the table something nobody here knows about you","What's the pettiest reason you stopped liking someone?","Rank everyone here by how long they'd survive on a desert island","What's the biggest lie you got away with?","If this group broke up, whose fault would it be?","What's a compliment you've been too awkward to give someone here?","What's the dumbest thing you've spent money on this year?","Which person here would you trust to pick your next partner?"].map(q=>({t:"talk",q}))]],
+ duel:["Duels",["Rock, paper, scissors with the person on your left","Think of a number from 1 to 5. The person on your right gets one guess. Miss and you win","Say one thing about yourself, true or false. The table votes. Fool them and you win","Make the person opposite you laugh in five seconds","Describe a film as badly as you can. If anyone gets it, you win","Hum a song. If anyone gets it, you win","Do an impression of someone here. If the table gets it, you win","Describe someone here in three words. If they know it's them, you win","Everyone holds up 0 to 5 fingers on three. Call the total first. Within two, you win","Point up, down, left or right while the person on your left turns their head. Same way, you win","Pick someone. First to touch something red wins","Pick someone. On three, both say a drink. If you match, you win","Stare at the person on your right. First to blink or smile loses","Ask someone a yes or no question. If they say \"yes\" or \"no\", you win","Draw a drink in the air with your finger. If anyone gets it, you win","Guess what time it is, no looking. Within five minutes, you win","Pick someone. Take turns naming cocktails. First to stall loses","Guess the phone battery of the person on your left. Within ten percent, you win"].map(q=>({t:"duel",q}))],
+ defuse:["Phone games",["wires","ink","order","memory","mash","sum","odd","hold"].map(g=>({t:"mini",g}))]
 };
-const FUSES={short:["Short",10,30],normal:["Normal",20,60],long:["Long",45,110],chaos:["No idea",6,110]};
+const AFTER=["The loser makes a rule. It holds until the next boom","The loser picks someone to share the penalty","The loser can't say anyone's name until the next boom","The table agrees on one question. The loser answers it honestly","The loser speaks only in questions until the next boom","The loser swaps phones with someone for one minute. No unlocking","The loser gets a new nickname. Use the old name and you pay the same penalty","The loser picks two people for rock, paper, scissors. That loser pays too","The loser can hand the penalty to anyone who laughed"];
+const FUSES={short:["Short",15,35],normal:["Normal",30,75],long:["Long",60,130],chaos:["No idea",8,130]};
 const TWISTS={off:["Off",0],some:["Some",.3],mayhem:["Mayhem",.7]};
-// need: fewest named players a twist makes sense with (0 = always). run() changes the game when it lands.
+// only: card types a twist fits. need: fewest named players. run() changes the game when it lands.
+const SPOKEN=["talk","chain"];
 const TWIST_LIST=[
- {text:"Reverse! Pass it back the other way",need:3,run(){dir=-dir}},
- {text:"Reverse! Pass it back the other way",anon:true},
- {text:"Double up: give two answers",need:0},
- {text:"Free pass: no answer needed, just go",need:0},
- {text:"Short fuse! Time just got cut",need:0,run(){left*=.55}},
- {text:"Beer on the fuse! A bit more time",need:0,run(){left+=rnd(5,12)*1000}},
- {text:"High stakes: double penalty if it blows now",need:0,run(){mult=2}},
- {text:"Wild throw",need:3,run(){const n=s.players.length;jump=(cur()+1+(Math.random()*(n-1)|0))%n;return "Wild throw! Pass it to "+s.players[jump]}},
- {text:"Wild throw! Pass it to anyone you like",anon:true},
- {text:"Answer in an accent",need:0},
- {text:"Answer with your eyes closed",need:0},
- {text:"Answer standing on one leg",need:0},
- {text:"Whisper your answer",need:0},
- {text:"Sing your answer",need:0},
- {text:"The last player judges your answer",need:0},
- {text:"No hands: pass it using your elbows",need:0}
+ {text:"Reverse! Pass it back the other way",need:3,only:["talk","chain","duel","mini"],run(){dir=-dir}},
+ {text:"Reverse! Pass it back the other way",anon:true,only:["talk","chain","duel","mini"]},
+ {text:"Double up: give two answers",only:SPOKEN},
+ {text:"Free pass: say nothing, just go",only:SPOKEN},
+ {text:"Short fuse! Time just got cut",run(){left*=.55}},
+ {text:"Beer on the fuse! A bit more time",run(){left+=rnd(5,12)*1000}},
+ {text:"High stakes: double penalty if it blows now",run(){mult=2}},
+ {text:"Trapped! You do two cards before you pass",only:["talk","duel","mini"],run(){stay=true}},
+ {text:"Shared fate",need:3,run(){const n=s.players.length;buddy=s.players[(cur()+1+(Math.random()*(n-1)|0))%n];return "Shared fate: if it blows now, "+buddy+" loses with you"}},
+ {text:"Shared fate: if it blows now, the person on your left loses too",anon:true},
+ {text:"Wild throw",need:3,only:SPOKEN,run(){const n=s.players.length;jump=(cur()+1+(Math.random()*(n-1)|0))%n;return "Wild throw! Pass it to "+s.players[jump]}},
+ {text:"Wild throw! Pass it to anyone you like",anon:true,only:SPOKEN}
 ];
 const STAKES={sips:"Sips",points:"Points",dare:"A dare"};
 const $=id=>document.getElementById(id), rnd=(a,b)=>a+Math.random()*(b-a);
 const KEY="beerbomb1";
-let s={players:[],packs:["bar","quick"],fuse:"normal",twists:"some",stake:"sips"};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.players)&&Array.isArray(o.packs)&&FUSES[o.fuse]&&STAKES[o.stake]){o.packs=o.packs.filter(p=>PACKS[p]);if(!TWISTS[o.twists])o.twists="some";if(o.packs.length)s=o}}catch(e){}
+let s={players:[],packs:["chain","expose","duel","defuse"],fuse:"normal",twists:"some",stake:"sips"};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.players)&&Array.isArray(o.packs)&&FUSES[o.fuse]&&STAKES[o.stake]){o.packs=o.packs.filter(p=>PACKS[p]);if(!TWISTS[o.twists])o.twists="some";if(!o.packs.length)o.packs=s.packs;s=o}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
-let turn=0,dir=1,jump=null,mult=1,lastTwist="",deck=[],left=0,last=0,loop=0,nextTick=0,lockUntil=0,losses={},wake=null,ac=null;
+let turn=0,dir=1,jump=null,mult=1,stay=false,buddy="",lastTwist="",card=null,chain=null,decks={},lastPack="",timers=[],answer=null,left=0,last=0,loop=0,nextTick=0,lockUntil=0,losses={},wake=null,ac=null;
 
 function show(id){for(const m of ["setup","play","boom"])$(m).hidden=m!==id;document.body.classList.toggle("boomed",id==="boom");
   document.querySelector("meta[name=theme-color]").content=id==="boom"?"#E2301C":"#F6A609";scrollTo(0,0)}
@@ -192,7 +236,7 @@ $("addform").onsubmit=e=>{e.preventDefault();addName();$("name").focus()};
 function options(box,type,items,isOn,change){$(box).replaceChildren(...items.map(([k,t])=>{const l=document.createElement("label"),i=document.createElement("input"),b=document.createElement("b");
   i.type=type;i.name=box;i.checked=isOn(k);b.textContent=t;i.onchange=()=>{change(k,i);save()};l.append(i,b);return l}))}
 options("packs","checkbox",Object.entries(PACKS).map(([k,v])=>[k,v[0]]),k=>s.packs.includes(k),(k,i)=>{
-  if(i.checked)s.packs.push(k);else if(s.packs.length>1)s.packs=s.packs.filter(p=>p!==k);else i.checked=true;deck=[]});
+  if(i.checked)s.packs.push(k);else if(s.packs.length>1)s.packs=s.packs.filter(p=>p!==k);else i.checked=true});
 options("fuses","radio",Object.entries(FUSES).map(([k,v])=>[k,v[0]]),k=>s.fuse===k,k=>s.fuse=k);
 options("twists","radio",Object.entries(TWISTS).map(([k,v])=>[k,v[0]]),k=>s.twists===k,k=>s.twists=k);
 options("stakes","radio",Object.entries(STAKES),k=>s.stake===k,k=>s.stake=k);
@@ -208,38 +252,87 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 async function stayAwake(){try{wake=await navigator.wakeLock.request("screen");if($("play").hidden)letSleep()}catch(e){}}
 function letSleep(){try{wake&&wake.release()}catch(e){}wake=null}
 
-function question(){
-  if(!deck.length){const prev=$("q").textContent;deck=s.packs.flatMap(p=>PACKS[p][1]);
-    for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
-    if(deck[deck.length-1]===prev)deck.unshift(deck.pop())}
-  $("q").textContent=deck.pop();const c=$("card");c.classList.remove("in");void c.offsetWidth;c.classList.add("in")}
+const pickOne=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ready=()=>performance.now()>=lockUntil;
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function draw(p){if(!decks[p]||!decks[p].length)decks[p]=shuffle(PACKS[p][1]);return decks[p].pop()}
+function note(t){$("note").textContent=t;$("note").hidden=!t}
+function next(){
+  timers.forEach(clearTimeout);timers=[];note("");
+  if(chain&&chain.left>0){chain.left--;card=chain.card;render();note("Same chain, keep it going");return}
+  chain=null;const other=s.packs.filter(p=>p!==lastPack);lastPack=pickOne((other.length?other:s.packs).flatMap(p=>p==="chain"?[p]:[p,p]));card=draw(lastPack);
+  if(card.t==="chain")chain={card,left:2+(Math.random()*3|0)};
+  render()}
+function render(){const g=$("game"),pass=$("pass");g.className="";g.replaceChildren();
+  const choose=card.t==="pick"&&s.players.length>2;
+  pass.hidden=card.t==="mini"||card.t==="duel"||choose;pass.textContent=card.t==="pick"?"Hand it to them!":"Done, pass it!";
+  document.body.classList.toggle("busy",card.t==="mini"||choose);
+  if(card.t==="mini")MINI[card.g](g);else $("q").textContent=card.q;
+  if(choose){note("Tap who got the most fingers. They get the bomb");g.className="names";s.players.forEach((n,i)=>btn(g,n,()=>{if(ready())go(i)}))}
+  if(card.t==="duel"){g.className="duel";btn(g,"Won, pass it!",()=>{if(ready())go()});btn(g,"Lost, I keep it",()=>{if(ready()){lockUntil=performance.now()+450;stay=false;reroll();note("You keep the bomb. Try this one")}}).className="alt"}
+  const c=$("card");c.classList.remove("in");void c.offsetWidth;c.classList.add("in")}
+function btn(box,text,f){const b=document.createElement("button");b.textContent=text;if(f)b.onclick=()=>f(b);box.append(b);return b}
+function reroll(){next();twist()}
+function burn(sec){left-=sec*1000;note("Wrong! "+sec+" seconds burned");buzz(120);const c=$("card");c.classList.remove("bad");void c.offsetWidth;c.classList.add("bad")}
+function go(to){lockUntil=performance.now()+450;buzz(25);
+  if(stay){stay=false;reroll();if($("note").hidden)note("Second card. Then you can pass");return}
+  if(to!==undefined)jump=to;advance();drawTurn();reroll()}
+
+// Phone games. Each one calls go() when solved and burn() on a mistake.
+const MINI={
+ wires(g){const c=shuffle(["Red","Blue","White","Yellow"]),down=Math.random()<.5,i=down?Math.random()*3|0:1+(Math.random()*3|0);answer=c[down?i+1:i-1];
+  $("q").textContent=`Cut the wire just ${down?"below":"above"} ${c[i].toLowerCase()}`;g.className="wires";
+  c.forEach(n=>{const b=btn(g,n,()=>{if(!ready())return;if(n===answer)go();else{burn(4);b.disabled=true}});b.dataset.c=n})},
+ ink(g){const C={Red:"#C4200F",Blue:"#1450C8",Green:"#137A2B",Black:"#1D1206"},K=Object.keys(C);let n=0,prev="";g.className="four";$("q").textContent="What colour is the ink? Ignore the word";
+  const w=document.createElement("p");w.className="ink";g.append(w);
+  const roll=()=>{do answer=pickOne(K);while(answer===prev);prev=answer;w.textContent=pickOne(K.filter(k=>k!==answer));w.style.color=C[answer]};
+  K.forEach(k=>btn(g,k,()=>{if(!ready())return;if(k===answer){if(++n===4)return go()}else burn(3);roll()}));roll()},
+ order(g){let n=1;g.className="nine";$("q").textContent="Tap 1 to 9 in order";
+  shuffle([1,2,3,4,5,6,7,8,9]).forEach(v=>btn(g,v,b=>{if(!ready())return;if(v===n){b.disabled=true;if(++n>9)go()}else burn(2)}))},
+ memory(g){g.className="four";$("q").textContent="Watch, then repeat";let seq=[],at=-1;const show=btn(g,"Show me");show.className="wide";
+  const pads=["A","B","C","D"].map((l,i)=>btn(g,l,()=>{if(at<0)return;if(seq[at]===i){flash(i);if(++at===seq.length)go()}else{burn(3);at=-1;show.disabled=false;show.textContent="Show me again"}}));
+  const flash=i=>{pads[i].classList.add("on");later(()=>pads[i].classList.remove("on"),260)};
+  show.onclick=()=>{if(!ready())return;show.disabled=true;show.textContent="Watch";at=-1;seq=answer=Array.from({length:4},()=>Math.random()*4|0);
+   seq.forEach((v,k)=>later(()=>flash(v),350+k*480));later(()=>{at=0;show.textContent="Your turn"},350+4*480)}},
+ mash(g){let n=30;g.className="one";$("q").textContent="Hit it 30 times";btn(g,n,b=>{b.textContent=--n;if(n<=0)go()})},
+ sum(g){let n=0;g.className="four";const roll=()=>{const a=12+(Math.random()*37|0),b=13+(Math.random()*36|0),r=a+b;answer=r;$("q").textContent=`${a} + ${b} = ?`;
+   g.replaceChildren();shuffle([r,r+10,r-10,r+pickOne([-2,-1,1,2])]).forEach(v=>btn(g,v,()=>{if(!ready())return;if(v===answer){if(++n===2)return go()}else burn(3);roll()}))};roll()},
+ odd(g){const [a,b]=pickOne([["O","Q"],["E","F"],["8","B"],["M","N"],["b","d"],["I","J"],["C","G"]]),hit=Math.random()*24|0;answer=hit;g.className="many";$("q").textContent="Find the odd one out";
+  for(let i=0;i<24;i++)btn(g,i===hit?b:a,()=>{if(!ready())return;i===hit?go():burn(3)})},
+ hold(g){g.className="one";$("q").textContent="Hold for exactly 3 seconds. Count in your head";let t=0;const b=btn(g,"Hold");
+  b.onpointerdown=e=>{if(!ready())return;t=performance.now();b.classList.add("on");b.textContent="Let go at 3";try{b.setPointerCapture(e.pointerId)}catch(x){}};
+  b.onpointerup=()=>{if(!t)return;const d=(performance.now()-t)/1000;t=0;b.classList.remove("on");b.textContent="Hold";if(Math.abs(d-3)<=.5)go();else{burn(2);note(`That was ${d.toFixed(1)} seconds. Try again`)}};
+  b.onpointercancel=()=>{t=0;b.classList.remove("on");b.textContent="Hold"};b.oncontextmenu=e=>e.preventDefault()}
+};
 const named=()=>s.players.length>1;
 const cur=()=>named()?turn%s.players.length:0;
-function twist(){mult=1;jump=null;const el=$("twist");el.hidden=true;if(Math.random()>=TWISTS[s.twists][1])return;
-  const ok=TWIST_LIST.filter(t=>t.text!==lastTwist&&(t.anon?!named():!t.need||s.players.length>=t.need));
+function twist(){mult=1;jump=null;buddy="";const el=$("twist");el.hidden=true;if(stay||Math.random()>=TWISTS[s.twists][1])return;
+  const ok=TWIST_LIST.filter(t=>t.text!==lastTwist&&(t.anon?!named():!t.need||s.players.length>=t.need)&&(!t.only||t.only.includes(card.t)));
   const t=ok[Math.random()*ok.length|0];lastTwist=t.text;el.textContent=(t.run&&t.run())||t.text;el.hidden=false;buzz([40,40,40])}
 function advance(){const n=s.players.length;if(named())turn=jump!==null?jump:(cur()+dir+n)%n}
 function drawTurn(){$("turn").textContent=named()?s.players[turn%s.players.length]+"'s turn":"Don't drop it"}
 
-function start(){addName();sound();const f=FUSES[s.fuse];left=rnd(f[1],f[2])*1000;last=performance.now();nextTick=0;lockUntil=0;dir=1;mult=1;jump=null;$("twist").hidden=true;
-  show("play");drawTurn();question();stayAwake();clearInterval(loop);loop=setInterval(step,50)}
+function start(){addName();sound();const f=FUSES[s.fuse];left=rnd(f[1],f[2])*1000;last=performance.now();nextTick=0;lockUntil=0;dir=1;mult=1;jump=null;stay=false;buddy="";chain=null;$("twist").hidden=true;
+  show("play");drawTurn();next();stayAwake();clearInterval(loop);loop=setInterval(step,50)}
 function step(){const now=performance.now(),d=now-last;last=now;if(document.hidden)return;
   left-=d;if(left<=0)return explode();
   // The tick rhythm is random on purpose, so it never gives the fuse away.
   nextTick-=d;if(nextTick<=0){nextTick=rnd(280,1050);tickSound();const b=$("bomb");b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick")}}
-function stop(){clearInterval(loop);letSleep()}
+function stop(){clearInterval(loop);timers.forEach(clearTimeout);timers=[];document.body.classList.remove("busy");letSleep()}
 function explode(){stop();boomSound();buzz([400,80,700]);
   const who=named()?s.players[turn%s.players.length]:null,n=(1+(Math.random()*4|0))*mult;
-  const what={sips:who?`takes ${n} sip${n>1?"s":""}`:`take ${n} sip${n>1?"s":""}`,points:who?(mult>1?"gets two strikes":"gets a strike"):(mult>1?"you get two strikes":"you get a strike"),dare:who?(mult>1?"does two dares":"does a dare")+". The table picks":(mult>1?"you do two dares":"you do a dare")+". The table picks"}[s.stake];
-  $("verdict").textContent=who?`${who} ${what}`:`If you're holding it, ${what}`;
-  if(who)losses[who]=(losses[who]||0)+(s.stake==="points"?mult:1);
+  const what={sips:who&&buddy?`take ${n} sip${n>1?"s":""} each`:who?`takes ${n} sip${n>1?"s":""}`:`take ${n} sip${n>1?"s":""}`,points:who&&buddy?(mult>1?"get two strikes each":"get a strike each"):who?(mult>1?"gets two strikes":"gets a strike"):(mult>1?"you get two strikes":"you get a strike"),dare:who&&buddy?"do a dare together. The table picks":who?(mult>1?"does two dares":"does a dare")+". The table picks":(mult>1?"you do two dares":"you do a dare")+". The table picks"}[s.stake];
+  $("verdict").textContent=who?`${buddy?who+" and "+buddy:who} ${what}`:`If you're holding it, ${what}`;
+  if(who)for(const p of buddy?[who,buddy]:[who])losses[p]=(losses[p]||0)+(s.stake==="points"?mult:1);
+  $("after").textContent=pickOne(AFTER);
   const rows=named()?s.players.filter(p=>losses[p]).sort((a,b)=>losses[b]-losses[a]).slice(0,6):[];
   $("score").replaceChildren(...rows.map(p=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=p;b.textContent=`${losses[p]} ${losses[p]>1?"strikes":"strike"}`;b.style.whiteSpace="nowrap";li.append(a,b);return li}));
   // Ignore taps for a moment: the loser was probably mid-tap on "pass".
   $("again").disabled=$("menu").disabled=true;setTimeout(()=>{$("again").disabled=$("menu").disabled=false},900);
   show("boom")}
-$("pass").onclick=()=>{const n=performance.now();if(n<lockUntil)return;lockUntil=n+450;buzz(25);advance();drawTurn();question();twist()};
-$("skip").onclick=question;
+$("pass").onclick=()=>{if(ready())go()};
+$("skip").onclick=()=>{if(!ready())return;lockUntil=performance.now()+450;left-=4000;chain=null;reroll();note("Skipped. 4 seconds burned")};
 $("start").onclick=$("again").onclick=start;
 $("quit").onclick=()=>{stop();show("setup")};
 $("menu").onclick=()=>show("setup");

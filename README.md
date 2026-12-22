@@ -1,9 +1,9 @@
 # Beer Bomb
 
-A pass-the-phone party game. Answer the question, tap, and pass the phone before the hidden timer runs out.
+A pass-the-phone party game. Beat the challenge and pass the phone before the hidden timer runs out.
 
 - The whole game is `site/index.html`. There is no build step and nothing to install.
-- Questions are in `PACKS`, near the top of the script.
+- Challenges are in `PACKS`, phone games in `MINI`, twists in `TWIST_LIST` and the after-boom rules in `AFTER`.
 - Fuse lengths (in seconds) are in `FUSES`.
 
 ## Publishing
