@@ -1,0 +1,7 @@
+// Cloudflare publishes ./site as is. There is no build step.
+{
+  "name": "beer-bomb",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "beerbomb.maisonpihelpuu.fr", "custom_domain": true }]
+}
